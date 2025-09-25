@@ -3,8 +3,7 @@ package org.example.tests.case2_crud;
 import io.qameta.allure.Description;
 import org.example.base.BaseTest;
 import org.example.endpoints.APIEndpoints;
-import org.example.modules.PayloadManager;
-import org.example.pojos.BookingResponse;
+import org.example.pojos.CreateBookingResponse;
 import org.testng.annotations.Test;
 
 public class testCreateBooking extends BaseTest {
@@ -20,7 +19,7 @@ public class testCreateBooking extends BaseTest {
         response = requestSpecification.when().post();
         validatableResponse = response.then().log().all().statusCode(200);
 
-        BookingResponse bookingResponse = payloadManager.getBookingResponse(response.asString());
+        CreateBookingResponse bookingResponse = payloadManager.createBookingResponse(response.asString());
         assertActions.verifyStringKey(bookingResponse.getBooking().getFirstname(),"Jaasritha");
 
     }

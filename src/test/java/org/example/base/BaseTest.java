@@ -40,6 +40,19 @@ public class BaseTest {
         assertActions = new AssertActions();
     }
 
+    public String getToken()
+    {
+        requestSpecification=given().baseUri(APIEndpoints.baseURL)
+                .basePath(APIEndpoints.Auth_URL)
+                .contentType(ContentType.JSON)
+                .body(payloadManager.sendAuthPayload());
+        response=requestSpecification.log().all().when().post();
+        validatableResponse=response.then().log().all();
+        validatableResponse.statusCode(200);
+        String token= payloadManager.getTokenFromAuthResponse(response.asString());
+        return  token;
+    }
+
 
 
 
