@@ -24,7 +24,7 @@ public class BaseTest {
     public APIEndpoints apiEndpoints;
     public AssertActions assertActions;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp() {
         System.out.println("BaseTest setup is running...");
 
